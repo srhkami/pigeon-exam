@@ -4,7 +4,9 @@ const source = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'u
 const login = source('src/features/User/Login/Login.tsx');
 const modal = source('src/features/User/Login/ModalLogin.tsx');
 const menu = source('src/features/User/UserProfile/MenuUser.tsx');
-const shell = source('src/component/Modal/Modal.tsx');
+const entry = source('src/component/Modal/Modal.tsx');
+assert.ok(entry.includes("createModal('exam')"));
+const shell = readFileSync(new URL('./Modal.js', import.meta.resolve('@pigeon/daisyui')), 'utf8');
 assert.match(login, /!isLoading\s*&&\s*isAuthenticated/, 'confirmed authentication closes both login forms');
 assert.match(login, /onHide\?\.\(\)/, 'embedded login without close callback stays embedded');
 assert.match(modal, /<Login\s+onHide=\{onHide\}/, 'modal passes its close callback');

@@ -7,6 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "check:frontend": "node scripts/frontend-check.mjs",
+    "check:frontend:all": "node scripts/frontend-check.mjs --all",
+    "fix:frontend": "node scripts/frontend-check.mjs --fix",
+    "test:frontend": "node --test scripts/frontend-test.mjs",
     "preview": "vite preview",
     "test:errorlog-retirement": "node scripts/errorlog-retirement-contract.mjs",
     "test:email-code-v3": "node scripts/email-code-v3-contract.mjs",
@@ -14,6 +18,7 @@
     "test:file-link-retirement": "node --experimental-strip-types scripts/exam-file-link-retirement-contract.mjs"
   },
   "dependencies": {
+    "@pigeon/daisyui": "file:vendor/pigeon-daisyui-1.1.1.tgz",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
@@ -69,6 +74,7 @@
     "workbox-window": "^7.4.1"
   },
   "devDependencies": {
+    "@pigeon/frontend-check": "file:vendor/pigeon-frontend-check-1.0.0.tgz",
     "@eslint/js": "^9.39.5",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",

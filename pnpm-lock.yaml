@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@pigeon/daisyui':
+        specifier: file:vendor/pigeon-daisyui-1.1.1.tgz
+        version: file:vendor/pigeon-daisyui-1.1.1.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react-icons@5.7.0(react@19.2.8))(react@19.2.8)(tailwind-merge@3.6.0)
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -168,6 +171,9 @@ importers:
         specifier: ^7.4.1
         version: 7.4.1
     devDependencies:
+      '@pigeon/frontend-check':
+        specifier: file:vendor/pigeon-frontend-check-1.0.0.tgz
+        version: file:vendor/pigeon-frontend-check-1.0.0.tgz(eslint@9.39.5(jiti@2.7.0))(typescript-eslint@8.67.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.8.3))
       '@eslint/js':
         specifier: ^9.39.5
         version: 9.39.5
@@ -230,6 +236,23 @@ importers:
         version: 7.4.1
 
 packages:
+
+  '@pigeon/frontend-check@file:vendor/pigeon-frontend-check-1.0.0.tgz':
+    resolution: {integrity: sha512-esVCgag3CyG0lNJqWboVe2HUCwMRQIr5AZzjy8X5AreteP0ScayryVdvr9whXUBp0VhmRfBh/qeX1LkrmBwMJQ==, tarball: 'file:vendor/pigeon-frontend-check-1.0.0.tgz'}
+    version: 1.0.0
+    peerDependencies:
+      eslint: ^9.39.5
+      typescript-eslint: ^8.67.0
+
+  '@pigeon/daisyui@file:vendor/pigeon-daisyui-1.1.1.tgz':
+    resolution: {integrity: sha512-3pRFEjkZRx7g8r26LuNydR3lBPA4sNbk999kM3cposiAG9hrpOUjYIHsFHrXY0o7mefDMn+ghWNpZqpxtCRuzw==, tarball: 'file:vendor/pigeon-daisyui-1.1.1.tgz'}
+    version: 1.1.1
+    peerDependencies:
+      clsx: ^2.1.1
+      react: ^19.0.0
+      react-dom: ^19.0.0
+      react-icons: ^5.7.0
+      tailwind-merge: ^3.6.0
 
   '@apideck/better-ajv-errors@0.3.7':
     resolution: {integrity: sha512-TajUJwGWbDwkCx/CZi7tRE8PVB7simCvKJfHUsSdvps+aTM/PDPP4gkLmKnc+x3CE//y9i/nj74GqdL/hwk7Iw==}
@@ -4118,6 +4141,19 @@ packages:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
 snapshots:
+
+  '@pigeon/frontend-check@file:vendor/pigeon-frontend-check-1.0.0.tgz(eslint@9.39.5(jiti@2.7.0))(typescript-eslint@8.67.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.8.3))':
+    dependencies:
+      eslint: 9.39.5(jiti@2.7.0)
+      typescript-eslint: 8.67.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.8.3)
+
+  '@pigeon/daisyui@file:vendor/pigeon-daisyui-1.1.1.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react-icons@5.7.0(react@19.2.8))(react@19.2.8)(tailwind-merge@3.6.0)':
+    dependencies:
+      clsx: 2.1.1
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+      react-icons: 5.7.0(react@19.2.8)
+      tailwind-merge: 3.6.0
 
   '@apideck/better-ajv-errors@0.3.7(ajv@8.20.0)':
     dependencies:

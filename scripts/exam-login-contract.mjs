@@ -5,7 +5,7 @@ const login = source('src/features/User/Login/Login.tsx');
 const modal = source('src/features/User/Login/ModalLogin.tsx');
 const menu = source('src/features/User/UserProfile/MenuUser.tsx');
 const entry = source('src/component/Modal/Modal.tsx');
-assert.ok(entry.includes("createModal('exam')"));
+assert.equal(entry.trim(), "export {Modal as default} from '@pigeon/daisyui'");
 const shell = readFileSync(new URL('./Modal.js', import.meta.resolve('@pigeon/daisyui')), 'utf8');
 assert.match(login, /!isLoading\s*&&\s*isAuthenticated/, 'confirmed authentication closes both login forms');
 assert.match(login, /onHide\?\.\(\)/, 'embedded login without close callback stays embedded');

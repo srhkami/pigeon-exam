@@ -1,6 +1,7 @@
+import {notifyError} from '@pigeon/utils';
 import toast from "react-hot-toast";
-import {getUserFacingErrorMessage, UserFacingErrorOptions} from "./api-error.ts";
+import {getUserFacingErrorMessage, type UserFacingErrorOptions} from "./api-error.ts";
 
 export function showUserFacingError(error: unknown, options: UserFacingErrorOptions = {}) {
-  toast.error(getUserFacingErrorMessage(error, options));
+  notifyError(error, options, getUserFacingErrorMessage, toast.error);
 }

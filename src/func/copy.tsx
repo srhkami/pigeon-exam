@@ -1,11 +1,6 @@
-import {showToast} from "@/func";
+import {copy as copyWithToast} from "@pigeon/utils";
+import showToast from "./toast.ts";
 
 export default function copy(text: string) {
-  showToast(
-    navigator.clipboard.writeText(text),
-    {
-      success: '複製成功',
-      error: '複製失敗'
-    }
-  ).catch(() => undefined);
+  copyWithToast(text, showToast);
 }

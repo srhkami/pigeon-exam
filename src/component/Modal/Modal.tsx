@@ -1,5 +1,1 @@
-import {createModal} from '@pigeon/daisyui'
-
-const Modal = createModal('exam')
-
-export default Modal
+export {Modal as default} from '@pigeon/daisyui'

@@ -6,6 +6,7 @@ import vm from 'node:vm'
 import ts from 'typescript'
 import axios from 'axios'
 import * as jsx from 'react/jsx-runtime'
+import * as utils from '@pigeon/utils'
 
 // 只執行原始碼與合成傳輸，不讀環境檔、不啟動網路或使用真實帳號。
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -71,6 +72,7 @@ function harness({env = {DEV: false}, transport, authenticated = false, userInfo
     setIsAuthenticated: value => { authTransitions.push(value); auth.isAuthenticated = value }}
   const component = Object.fromEntries(['Button', 'Dropdown', 'DropdownContent', 'DropdownToggle', 'Alert', 'Col', 'Row', 'Badge'].map(name => [name, name]))
   const mocks = {
+    '@pigeon/utils': utils,
     react, 'react/jsx-runtime': jsx, axios: fakeAxios, 'react-hot-toast': toast,
     'react-router': {Link: 'Link'},
     'react-icons/io5': {IoWarningOutline: 'IoWarningOutline'},

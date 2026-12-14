@@ -8,9 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@pigeon/utils':
+        specifier: file:vendor/pigeon-utils-1.1.0.tgz
+        version: file:vendor/pigeon-utils-1.1.0.tgz
       '@pigeon/daisyui':
-        specifier: file:vendor/pigeon-daisyui-1.1.1.tgz
-        version: file:vendor/pigeon-daisyui-1.1.1.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react-icons@5.7.0(react@19.2.8))(react@19.2.8)(tailwind-merge@3.6.0)
+        specifier: file:vendor/pigeon-daisyui-2.8.0.tgz
+        version: file:vendor/pigeon-daisyui-2.8.0.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react-icons@5.7.0(react@19.2.8))(react@19.2.8)(tailwind-merge@3.6.0)
       '@dnd-kit/core':
         specifier: ^6.3.1
         version: 6.3.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -244,9 +247,13 @@ packages:
       eslint: ^9.39.5
       typescript-eslint: ^8.67.0
 
-  '@pigeon/daisyui@file:vendor/pigeon-daisyui-1.1.1.tgz':
-    resolution: {integrity: sha512-3pRFEjkZRx7g8r26LuNydR3lBPA4sNbk999kM3cposiAG9hrpOUjYIHsFHrXY0o7mefDMn+ghWNpZqpxtCRuzw==, tarball: 'file:vendor/pigeon-daisyui-1.1.1.tgz'}
-    version: 1.1.1
+  '@pigeon/utils@file:vendor/pigeon-utils-1.1.0.tgz':
+    resolution: {integrity: sha512-G5qLAK2UNoa/eWEMMJSPmRoXsNSBOD6zC/UzqaMGoetn9vYxIjkqPOMh5YWDXWZ1rhP30prwNgKEVYbAw3a5qw==, tarball: 'file:vendor/pigeon-utils-1.1.0.tgz'}
+    version: 1.1.0
+
+  '@pigeon/daisyui@file:vendor/pigeon-daisyui-2.8.0.tgz':
+    resolution: {integrity: sha512-yOgKrgDH3RXcUJQd1cVOC80LxXXvmI6i4ELj8b8lAsKoIevrWZt8q5uqeNX/b7e1CtX02wDW2ppHeIlkrns+zQ==, tarball: 'file:vendor/pigeon-daisyui-2.8.0.tgz'}
+    version: 2.8.0
     peerDependencies:
       clsx: ^2.1.1
       react: ^19.0.0
@@ -4147,7 +4154,9 @@ snapshots:
       eslint: 9.39.5(jiti@2.7.0)
       typescript-eslint: 8.67.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.8.3)
 
-  '@pigeon/daisyui@file:vendor/pigeon-daisyui-1.1.1.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react-icons@5.7.0(react@19.2.8))(react@19.2.8)(tailwind-merge@3.6.0)':
+  '@pigeon/utils@file:vendor/pigeon-utils-1.1.0.tgz': {}
+
+  '@pigeon/daisyui@file:vendor/pigeon-daisyui-2.8.0.tgz(clsx@2.1.1)(react-dom@19.2.8(react@19.2.8))(react-icons@5.7.0(react@19.2.8))(react@19.2.8)(tailwind-merge@3.6.0)':
     dependencies:
       clsx: 2.1.1
       react: 19.2.8

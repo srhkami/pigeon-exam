@@ -1,13 +1,15 @@
 import {SubmitHandler, useForm} from "react-hook-form";
 import axios from "axios";
 import {useNavigate, useSearchParams} from "react-router";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {ROOT_IP} from "@/lib/config.ts";
-import {showToast, showUserFacingError} from "@/func";
+import {showToast} from "@/func";
 import {Button, Col, FormInputCol, Row} from "@/component";
 import {FaCircleCheck} from "react-icons/fa6";
 import ModalLine from "@/features/Feedback/ModalLine.tsx";
 import {useAuth} from "@/hooks";
+import FeedbackImageInput from '@/features/Feedback/FeedbackImageInput.tsx'
+import {createFeedbackImagePayload} from '@/features/Feedback/feedbackImage.ts'
 
 const V3_WEB_API = ROOT_IP + '/v3/web';
 
@@ -46,6 +48,12 @@ export default function FeedbackWeb() {
 
   const [placeholder, setPlaceholder] = useState<string>('');
   const [isReadOnly, setIsReadOnly] = useState<boolean>(false);
+  const [image, setImage] = useState<File | null>(null)
+  const [isImageProcessing, setIsImageProcessing] = useState(false)
+  const [isImageInvalid, setIsImageInvalid] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const submitting = useRef(false)
+  const submitDisabled = isImageProcessing || isImageInvalid || isSubmitting
   const {register, handleSubmit, setValue, getValues, formState: {errors}} = useForm<FormValues>()
 
 
@@ -70,17 +78,27 @@ export default function FeedbackWeb() {
     setPlaceholder(placeholderItems[index]);
   }
 
-  const onSubmit: SubmitHandler<FormValues> = (formData) => {
-    showToast(
-      axios({
-        method: 'POST',
-        url: V3_WEB_API + '/feedback',
-        data: formData,
-      }), {success: '您的回報已成功送出'}
-    )
-
-      .then(() => navi('/'))
-      .catch(err => showUserFacingError(err, {fallback: "網站回報送出失敗，請稍後再試。"}))
+  const onSubmit: SubmitHandler<FormValues> = async (formData) => {
+    if (submitting.current || isImageProcessing || isImageInvalid) return
+    submitting.current = true
+    setIsSubmitting(true)
+    try {
+      const data = image ? createFeedbackImagePayload(formData, image) : formData
+      await showToast(async () => {
+        const response = await axios<{submitted?: unknown}>({method: 'POST', url: V3_WEB_API + '/feedback', data})
+        if (response.data?.submitted !== true) throw new Error('未確認回報保存結果')
+        return response
+      }, {
+        success: '您的回報已成功送出',
+        error: '網站回報送出失敗，請稍後再試。',
+      })
+      navi('/')
+    } catch {
+      // 保留表單草稿與附件，讓使用者自行判斷後續操作。
+    } finally {
+      submitting.current = false
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -122,11 +140,27 @@ export default function FeedbackWeb() {
                   <textarea className='textarea textarea-sm w-full' placeholder={placeholder}
                             {...register('content', {required: '此欄位必填'})}/>
             </FormInputCol>
+            <Col xs={12}>
+              <FeedbackImageInput
+                image={image}
+                onChange={setImage}
+                onProcessingChange={setIsImageProcessing}
+                onInvalidChange={setIsImageInvalid}
+                disabled={isSubmitting}
+              />
+            </Col>
             <Col xs={12} className='flex justify-end mt-4 pr-2'>
-              <Button size='sm' color='success' onClick={handleSubmit(onSubmit)}>
-                <FaCircleCheck className='ml-1'/>
-                送出
-              </Button>
+              <fieldset disabled={submitDisabled}>
+                <Button
+                  size='sm'
+                  color='success'
+                  disabled={submitDisabled}
+                  onClick={handleSubmit(onSubmit)}
+                >
+                  <FaCircleCheck className='ml-1'/>
+                  送出
+                </Button>
+              </fieldset>
             </Col>
           </Row>
         </div>

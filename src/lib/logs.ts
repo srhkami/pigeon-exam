@@ -2,7 +2,15 @@ import {TVersion} from "@/types/about-types.ts";
 
 
 export const CHANGE_LOGS: Array<TVersion> = [
-   {
+  {
+    version: '1.1.5',
+    date: '1151221',
+    logs: [
+      {type: 'new', text: '【回饋】加入上傳圖片功能。'},
+      {type: 'info', text: '【全站】加入外觀套件 pigeon-daisyui-2.8.0。'},
+    ]
+  },
+  {
     version: '1.1.4',
     date: '1151022',
     logs: [

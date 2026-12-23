@@ -3,6 +3,13 @@ import {TVersion} from "@/types/about-types.ts";
 
 export const CHANGE_LOGS: Array<TVersion> = [
   {
+    version: '1.1.6',
+    date: '1151223',
+    logs: [
+      {type: 'new', text: '【全站】全新圖標。'},
+    ]
+  },
+  {
     version: '1.1.5',
     date: '1151221',
     logs: [

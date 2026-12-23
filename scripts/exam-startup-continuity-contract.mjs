@@ -14,7 +14,15 @@ const startupLoading = await source('src/component/Loading/StartupLoading.tsx');
 const routeLoading = await source('src/component/Loading/RouteLoading.tsx');
 
 requireText(indexHtml, /id="startup-loading"/, 'HTML must render the startup placeholder before React');
-requireText(indexHtml, /src="\/Web_Logo\.svg"/, 'HTML must reuse the staged Web_Logo asset');
+const logoPath = '/src/assets/logo_exam.svg?no-inline';
+assert.ok(indexHtml.includes(`src="${logoPath}"`), '啟動畫面應使用 Exam 圖標');
+for (const rel of ['icon', 'apple-touch-icon']) {
+  assert.ok(indexHtml.includes(`rel="${rel}" href="${logoPath}"`), `${rel} 應共用 Exam 圖標`);
+}
+for (const component of [startupLoading, await source('src/features/Logo/Logo.tsx')]) {
+  assert.ok(component.includes("import examLogo from '@/assets/logo_exam.svg?no-inline'"));
+  requireText(component, /src=\{examLogo\}/, 'React 應使用 Vite 管理的 Exam 圖標');
+}
 requireText(indexHtml, /aria-label="小試鴿手載入中"/, 'HTML placeholder needs an accessible loading name');
 requireText(indexHtml, /media="print"\s+onload="this\.media='all'"/, 'Google Fonts must not block first paint');
 requireText(indexHtml, /try\s*{[\s\S]*localStorage\.getItem\(['"]theme['"]\)[\s\S]*}\s*catch/, 'HTML theme lookup must tolerate unavailable storage');

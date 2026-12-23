@@ -64,7 +64,6 @@ export type WebPushForm = {
   payload: {
     title: string,
     body: string,
-    icon: '/icons/Logo192.png',
     url: string,
   }
 }

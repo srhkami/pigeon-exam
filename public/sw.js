@@ -49,8 +49,6 @@ self.addEventListener('push', function (event) {
 
   self.registration.showNotification(data.title || '新通知', {
     body: data.body || '您有新訊息',
-    icon: '/icons/Logo192.png', // 確保這些圖片在 public 資料夾存在
-    // badge: '/icons/Logo512.png',
     data: data.url || '/',
   })
 })
